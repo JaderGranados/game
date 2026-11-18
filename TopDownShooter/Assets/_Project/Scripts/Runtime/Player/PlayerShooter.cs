@@ -45,7 +45,8 @@ namespace TopDown.Player
         private void OnDestroyProjectile(Projectile projectile)
         {
             projectile.Expired -= OnProjectileExpired;
-            Destroy(projectile.gameObject);
+            if (projectile != null)
+                Destroy(projectile.gameObject);
         }
         #endregion
 
