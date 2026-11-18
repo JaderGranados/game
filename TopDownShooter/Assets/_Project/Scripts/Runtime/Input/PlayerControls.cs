@@ -74,7 +74,7 @@ namespace TopDown.Input
     /// }
     /// </code>
     /// </example>
-    public partial class @PlayerControls: IInputActionCollection2, IDisposable
+    public partial class @PlayerControls : IInputActionCollection2, IDisposable
     {
         /// <summary>
         /// Provides access to the underlying asset instance.

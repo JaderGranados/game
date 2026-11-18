@@ -47,7 +47,15 @@ Si dos reglas entran en conflicto, manda `00-modo-aprendizaje.md`.
 - ✅ Paso 5d: `PlayerConfig` (asset en `ScriptableObjects/Config/`), `PlayerMovement` (velocidad en XZ,
   conserva la Y de la física) y `Prefabs/Player.prefab` (Rigidbody con Interpolate y rotación X/Z congelada),
   instanciado en `Arena`. Vistos: prefabs y overrides, lambdas que no se desuscriben, interpolación, backing fields.
-- Siguiente: **paso 6**, apuntar con el ratón (`PlayerAim`, screen → world con `Plane.Raycast`,
-  rotación con `MoveRotation`, un prefab no puede referenciar objetos de la escena).
+- ✅ Paso 6: `PlayerAim` (rayo desde la cámara, `Plane.Raycast` a la altura del jugador, `MoveRotation`
+  en `FixedUpdate`) y `Visor` sin collider en el prefab. La cámara se asigna como override en la instancia
+  de la escena (un prefab no puede referenciar objetos de la escena). Vistos: conversión implícita
+  `Vector2`→`Vector3`, constructor de `Plane`, cuaternión por defecto inválido.
+- ✅ Paso 7a: disparo ingenuo. `WeaponConfig` (asset en `ScriptableObjects/Config/`), `Prefabs/Projectile.prefab`
+  (trigger + Rigidbody sin gravedad) y `PlayerShooter` (`Instantiate` en cada disparo, cadencia con `Time.time`).
+  Vistos: el `null` sobrecargado (`MissingReferenceException`, `?.` no lo respeta), no usar la API de Unity en
+  inicializadores de campo, `[FormerlySerializedAs]` no serializa por sí solo, qué referencias van en el prefab y
+  cuáles como override en la escena, y que el `Muzzle` dentro de la pared destruye la bala al instante.
+- Siguiente: **paso 7b**, medir con el Profiler las asignaciones de `Instantiate`/`Destroy` y pasar a `ObjectPool<T>`.
 
 Mantén esta sección al día cuando se complete un paso.
