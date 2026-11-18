@@ -56,6 +56,12 @@ Si dos reglas entran en conflicto, manda `00-modo-aprendizaje.md`.
   Vistos: el `null` sobrecargado (`MissingReferenceException`, `?.` no lo respeta), no usar la API de Unity en
   inicializadores de campo, `[FormerlySerializedAs]` no serializa por sí solo, qué referencias van en el prefab y
   cuáles como override en la escena, y que el `Muzzle` dentro de la pared destruye la bala al instante.
-- Siguiente: **paso 7b**, medir con el Profiler las asignaciones de `Instantiate`/`Destroy` y pasar a `ObjectPool<T>`.
+- ✅ Paso 7b: medido con el Profiler (120 B y 0.11 ms por `Instantiate` en el editor) y migrado a
+  `UnityEngine.Pool.ObjectPool<Projectile>` en `PlayerShooter`: 0 B por disparo en estado estable.
+  `Projectile` avisa con el evento `Expired`, tiene un temporizador en `Update` y un guard `isInFlight`
+  contra la doble devolución. Vistos: pares create/destroy y get/release, `SetActive` detiene `Update`,
+  mover `rb.position` al reutilizar y fuga de balas en vuelo si muere el dueño del pool (`Clear()` es
+  parcial; el pool debería vivir en un componente que dure más que el tirador, a revisar en el paso 9).
+- Siguiente: **paso 8**, daño y vida (`IDamageable`, `HealthComponent` sobre `Core.Health`).
 
 Mantén esta sección al día cuando se complete un paso.

@@ -6,9 +6,9 @@ namespace TopDown.Player
     [RequireComponent(typeof(Rigidbody))]
     public sealed class PlayerAim : MonoBehaviour
     {
-        [SerializeField]
+        [SerializeField, Tooltip("Input binding")]
         private InputReader inputReader;
-        [SerializeField]
+        [SerializeField, Tooltip("View of the camera")]
         private Camera viewCamera;
 
         #region Cached Variables

@@ -1,26 +1,64 @@
 using TopDown.Combat;
 using TopDown.Input;
 using UnityEngine;
-using UnityEngine.Serialization;
+using UnityEngine.Pool;
 
 namespace TopDown.Player
 {
     public sealed class PlayerShooter : MonoBehaviour
     {
-        [SerializeField]
+        [SerializeField, Tooltip("Input binding")]
         private InputReader inputReader;
-        [SerializeField]
+        [SerializeField, Tooltip("Weapon configuration")]
         private WeaponConfig weaponConfig;
-        [SerializeField, FormerlySerializedAs("projectile")]
+        [SerializeField, Tooltip("Projectile prefab")]
         private Projectile projectilePrefab;
-        [SerializeField]
+        [SerializeField, Tooltip("Muzzle transformation")]
         private Transform muzzle;
         private bool isFirePressed = false;
         private float nextFireTime;
+        private IObjectPool<Projectile> projectilePool;
 
         private void OnFirePressed() => isFirePressed = true;
         private void OnFireReleased() => isFirePressed = false;
+
+        #region Pool Methods
+        private void OnProjectileExpired(Projectile projectile)
+        {
+            projectilePool.Release(projectile);
+        }
+        private Projectile OnCreateProjectile()
+        {
+            var projectile = Instantiate(projectilePrefab);
+            projectile.Expired += OnProjectileExpired;
+
+            return projectile;
+        }
+        private void OnGetProjectile(Projectile projectile)
+        {
+            projectile.gameObject.SetActive(true);
+        }
+        private void OnReleaseProjectile(Projectile projectile)
+        {
+            projectile.gameObject.SetActive(false);
+        }
+        private void OnDestroyProjectile(Projectile projectile)
+        {
+            projectile.Expired -= OnProjectileExpired;
+            Destroy(projectile.gameObject);
+        }
+        #endregion
+
         #region Unity Callbacks
+        private void Awake()
+        {
+            projectilePool = new ObjectPool<Projectile>(
+                createFunc: OnCreateProjectile,
+                actionOnGet: OnGetProjectile,
+                actionOnRelease: OnReleaseProjectile,
+                actionOnDestroy: OnDestroyProjectile
+            );
+        }
         private void OnEnable()
         {
             inputReader.FirePressed += OnFirePressed;
@@ -37,9 +75,13 @@ namespace TopDown.Player
         {
             if (isFirePressed && Time.time >= nextFireTime)
             {
-                Instantiate(projectilePrefab, muzzle.position, muzzle.rotation).Launch(muzzle.forward, weaponConfig.ProjectileSpeed, weaponConfig.ProjectileLifetime);
+                projectilePool.Get().Launch(muzzle.position, muzzle.rotation, weaponConfig.ProjectileSpeed, weaponConfig.ProjectileLifetime);
                 nextFireTime = Time.time + 1f / weaponConfig.FireRate;
             }
+        }
+        private void OnDestroy()
+        {
+            projectilePool.Clear();
         }
         #endregion
     }

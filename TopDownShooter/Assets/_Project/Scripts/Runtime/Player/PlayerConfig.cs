@@ -11,7 +11,7 @@ namespace TopDown.Player
         /// <summary>
         /// The movement speed of the player
         /// </summary>
-        [field: SerializeField, Min(0f)]
+        [field: SerializeField, Min(0f), Tooltip("Movement speed")]
         public float MoveSpeed { get; private set; } = 6f;
     }
 }
