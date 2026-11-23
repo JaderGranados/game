@@ -7,7 +7,7 @@ namespace TopDown.Player
 {
     public sealed class PlayerShooter : MonoBehaviour
     {
-        [SerializeField, Tooltip("Input binding")]
+        [SerializeField, Tooltip("Player's input binding")]
         private InputReader inputReader;
         [SerializeField, Tooltip("Weapon configuration")]
         private WeaponConfig weaponConfig;
@@ -76,7 +76,7 @@ namespace TopDown.Player
         {
             if (isFirePressed && Time.time >= nextFireTime)
             {
-                projectilePool.Get().Launch(muzzle.position, muzzle.rotation, weaponConfig.ProjectileSpeed, weaponConfig.ProjectileLifetime);
+                projectilePool.Get().Launch(muzzle.position, muzzle.rotation, weaponConfig.ProjectileSpeed, weaponConfig.ProjectileLifetime, weaponConfig.Damage);
                 nextFireTime = Time.time + 1f / weaponConfig.FireRate;
             }
         }

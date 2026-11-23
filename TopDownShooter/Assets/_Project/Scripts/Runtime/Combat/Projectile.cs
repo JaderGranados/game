@@ -16,6 +16,7 @@ namespace TopDown.Combat
         private Rigidbody rb;
         private float despawnTime;
         private bool isInFlight = false;
+        private int damage;
         private void Expire()
         {
             if (!isInFlight)
@@ -30,11 +31,13 @@ namespace TopDown.Combat
         /// <param name="rotation">Projectile rotation</param>
         /// <param name="speed">Projectile speed</param>
         /// <param name="lifetime">Projectile life time</param>
+        /// <param name="damage">The amount of damage that the projectile can reduce to a damageable component</param>
         public void Launch(
             Vector3 position,
             Quaternion rotation,
             float speed,
-            float lifetime
+            float lifetime,
+            int damage
         )
         {
             transform.SetPositionAndRotation(position, rotation);
@@ -42,6 +45,7 @@ namespace TopDown.Combat
             rb.linearVelocity = transform.forward * speed;
             despawnTime = Time.time + lifetime;
             isInFlight = true;
+            this.damage = damage;
         }
 
         #region Unity Callbacks
@@ -58,6 +62,11 @@ namespace TopDown.Combat
         }
         private void OnTriggerEnter(Collider other)
         {
+            var damagable = other.GetComponentInParent<IDamageable>();
+            if (damagable != null)
+            {
+                damagable.TakeDamage(damage);
+            }
             Expire();
         }
         #endregion

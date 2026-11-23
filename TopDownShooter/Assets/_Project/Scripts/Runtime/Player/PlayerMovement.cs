@@ -6,7 +6,7 @@ namespace TopDown.Player
     [RequireComponent(typeof(Rigidbody))]
     public sealed class PlayerMovement : MonoBehaviour
     {
-        [SerializeField, Tooltip("Input binding")]
+        [SerializeField, Tooltip("Player's input binding")]
         private InputReader inputReader;
         [SerializeField, Tooltip("Player configuration")]
         private PlayerConfig playerConfig;
