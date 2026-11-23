@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4997690254527888945}
   - component: {fileID: 1174796910486585261}
   - component: {fileID: 5469046528691530476}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Visor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -121,7 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2886789406142763085}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -159,7 +159,8 @@ GameObject:
   - component: {fileID: 830777243558128591}
   - component: {fileID: 2994892252013141704}
   - component: {fileID: 586705382196046426}
-  m_Layer: 0
+  - component: {fileID: -7367371460655317200}
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -334,3 +335,16 @@ MonoBehaviour:
   weaponConfig: {fileID: 11400000, guid: 24961a9baa12f458daec174301c067b7, type: 2}
   projectilePrefab: {fileID: 8173394057607244230, guid: 928cfe41601e0ab4f97f464b8f273b7d, type: 3}
   muzzle: {fileID: 2886789406142763085}
+--- !u!114 &-7367371460655317200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6980720358646424929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc62ddb1bedc8305ac26d30bc478379, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TopDown.Runtime::TopDown.Combat.HealthComponent
+  maxHealth: 10

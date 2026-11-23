@@ -62,6 +62,13 @@ Si dos reglas entran en conflicto, manda `00-modo-aprendizaje.md`.
   contra la doble devolución. Vistos: pares create/destroy y get/release, `SetActive` detiene `Update`,
   mover `rb.position` al reutilizar y fuga de balas en vuelo si muere el dueño del pool (`Clear()` es
   parcial; el pool debería vivir en un componente que dure más que el tirador, a revisar en el paso 9).
-- Siguiente: **paso 8**, daño y vida (`IDamageable`, `HealthComponent` sobre `Core.Health`).
+- ✅ Paso 8: `IDamageable`, `HealthComponent` (envuelve `Core.Health`; `HealthChanged(current, max)` y `Died`
+  una sola vez), `DeactivateOnDeath` y prefab `Dummy`. `Projectile` busca con `other.GetComponentInParent`
+  y expira con cualquier impacto. Capas `Player` (6), `Enemy` (7) y `PlayerProjectile` (8); la matriz
+  desactiva PlayerProjectile×Player y PlayerProjectile×PlayerProjectile. Vistos: conversión implícita
+  `Object`→`bool`, interfaces sin `==` de Unity ni serialización, campos nuevos en assets existentes
+  (toman el inicializador de C#), overrides de componentes añadidos, recrear una instancia pierde sus overrides.
+- Siguiente: **paso 9**, enemigos que persiguen y oleadas (`WaveSpawner` con `WaveMath`, pool de enemigos
+  que viva fuera de quien dispara).
 
 Mantén esta sección al día cuando se complete un paso.

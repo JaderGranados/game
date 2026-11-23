@@ -10,7 +10,7 @@ namespace TopDown.Combat
     public sealed class HealthComponent : MonoBehaviour, IDamageable
     {
         [SerializeField, Min(1), Tooltip("The maximum health of an objective. E.g. 320")]
-        private int maxHealth;
+        private int maxHealth = 1;
         private Health health;
         /// <summary>
         /// Event raised when the health of an object changes
