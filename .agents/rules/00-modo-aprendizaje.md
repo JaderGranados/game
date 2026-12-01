@@ -16,7 +16,7 @@ arquitectura. Terminar rápido el juego NO es el objetivo. Esta regla prevalece 
 
 ## El agente NO DEBE
 - Crear, modificar ni borrar archivos del proyecto sin que el usuario lo pida explícitamente
-  en ese momento. (Las reglas y la documentación en `.agents/`, `AGENT.md` y `CLAUDE.md` sí,
+  en ese momento. (Las reglas y la documentación en `.agents/`, `AGENTS.md` y `CLAUDE.md` sí,
   si el usuario lo pide.)
 - Generar sistemas completos, escenas o prefabs automáticamente "para ahorrar tiempo".
 - Introducir conceptos nuevos (paquetes, patrones, librerías) sin explicarlos antes y sin

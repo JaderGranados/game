@@ -1,8 +1,8 @@
 # CLAUDE.md
 
-Las instrucciones de este proyecto son compartidas con otros agentes y están en `AGENT.md`:
+Las instrucciones de este proyecto son compartidas con otros agentes y están en `AGENTS.md`:
 
-@AGENT.md
+@AGENTS.md
 
 Reglas detalladas (cárgalas todas):
 

@@ -1,4 +1,4 @@
-# AGENT.md
+# AGENTS.md
 
 Guía para cualquier agente de IA que trabaje en este repositorio.
 
